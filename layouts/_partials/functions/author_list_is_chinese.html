@@ -1,0 +1,8 @@
+{{/* True when the paper's coauthors are written in Chinese, so the owner is shown as 高键东. */}}
+{{- $authors := . -}}
+{{- if not (reflect.IsSlice $authors) -}}
+  {{- $authors = slice $authors -}}
+{{- end -}}
+{{- $blob := delimit $authors " " -}}
+{{- $han := findRE `\p{Han}` $blob -}}
+{{- return gt (len $han) 0 -}}

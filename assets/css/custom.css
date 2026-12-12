@@ -1,0 +1,220 @@
+/* Stack each degree on its own card across the biography column,
+   instead of squeezing two narrow cards side by side. */
+.resume-biography .grid.md\:grid-cols-2.xl\:grid-cols-3 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.featured-papers {
+  width: min(100%, 68rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.featured-paper {
+  border-radius: 1rem;
+  padding: 1.5rem 1.75rem;
+  background: rgb(255 255 255 / 92%);
+  border: 1px solid rgb(0 0 0 / 6%);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 4%);
+}
+
+.dark .featured-paper {
+  background: rgb(24 24 27 / 92%);
+  border-color: rgb(255 255 255 / 10%);
+  box-shadow: none;
+}
+
+.featured-paper__year {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-primary-600, #2563eb);
+}
+
+.dark .featured-paper__year {
+  color: var(--color-primary-400, #60a5fa);
+}
+
+.featured-paper__title {
+  margin: 0.4rem 0 0;
+  font-size: 1.25rem;
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.featured-paper__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.featured-paper__title a:hover {
+  color: var(--color-primary-600, #2563eb);
+}
+
+.dark .featured-paper__title a:hover {
+  color: var(--color-primary-400, #60a5fa);
+}
+
+.featured-paper__authors {
+  margin: 0.45rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: rgb(63 63 70);
+}
+
+.dark .featured-paper__authors {
+  color: rgb(212 212 216);
+}
+
+.featured-paper__venue {
+  margin: 0.55rem 0 0;
+  font-size: 0.95rem;
+  color: rgb(82 82 91);
+}
+
+.author-self-corresponding,
+.author-self-corresponding a {
+  font-weight: 700;
+  color: var(--color-primary-700, #1d4ed8);
+}
+
+.dark .author-self-corresponding,
+.dark .author-self-corresponding a {
+  color: var(--color-primary-300, #93c5fd);
+}
+
+.author-corresponding-mark {
+  font-weight: 700;
+  color: var(--color-primary-600, #2563eb);
+  margin-left: 0.05em;
+}
+
+.dark .author-corresponding-mark {
+  color: var(--color-primary-300, #93c5fd);
+}
+
+.author-corresponding-note {
+  margin-left: 0.35rem;
+  font-size: 0.82em;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--color-primary-700, #1d4ed8);
+  white-space: nowrap;
+}
+
+.dark .author-corresponding-note {
+  color: var(--color-primary-300, #93c5fd);
+}
+
+.featured-paper__marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.featured-paper__marks li {
+  margin: 0;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.4;
+  background: rgb(219 234 254);
+  color: rgb(30 64 175);
+}
+
+.dark .featured-paper__marks li {
+  background: rgb(30 58 138 / 45%);
+  color: rgb(191 219 254);
+}
+
+.dark .featured-paper__venue {
+  color: rgb(161 161 170);
+}
+
+.featured-paper__summary {
+  margin: 0.85rem 0 0;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: rgb(63 63 70);
+}
+
+.dark .featured-paper__summary {
+  color: rgb(212 212 216);
+}
+
+.photo-gallery__year {
+  margin: 2.25rem 0 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: rgb(24 24 27);
+}
+
+.dark .photo-gallery__year {
+  color: rgb(244 244 245);
+}
+
+.photo-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.25rem 1rem;
+  margin-top: 1rem;
+}
+
+.photo-gallery__item {
+  margin: 0;
+}
+
+.photo-gallery__frame {
+  display: block;
+  overflow: hidden;
+  border-radius: 0.9rem;
+  background: rgb(244 244 245);
+}
+
+.dark .photo-gallery__frame {
+  background: rgb(39 39 42);
+}
+
+.photo-gallery__frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.photo-gallery__frame:hover img {
+  transform: scale(1.04);
+}
+
+.photo-gallery__caption {
+  padding: 0.7rem 0.15rem 0;
+}
+
+.photo-gallery__place {
+  margin: 0;
+  font-size: 0.82rem;
+  color: rgb(82 82 91);
+}
+
+.dark .photo-gallery__place {
+  color: rgb(161 161 170);
+}
+
+.photo-gallery__desc {
+  margin: 0.15rem 0 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: rgb(24 24 27);
+}
+
+.dark .photo-gallery__desc {
+  color: rgb(244 244 245);
+}

@@ -1,0 +1,13 @@
+{{/* True when this author is listed in the page's corresponding field. "me" means the site owner. */}}
+{{- $page := .page -}}
+{{- $raw := .raw -}}
+{{- $profile := .profile -}}
+{{- $list := $page.Params.corresponding | default slice -}}
+{{- if not (reflect.IsSlice $list) -}}
+  {{- $list = slice $list -}}
+{{- end -}}
+{{- $hit := false -}}
+{{- if or (in $list $raw) (and $profile.is_owner (or (in $list "me") (in $list $profile.slug))) -}}
+  {{- $hit = true -}}
+{{- end -}}
+{{- return $hit -}}

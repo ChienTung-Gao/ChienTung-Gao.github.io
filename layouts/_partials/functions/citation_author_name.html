@@ -1,0 +1,10 @@
+{{/* Citation order is family name, then given name, matching coauthor strings such as "Yang, Mutian". */}}
+{{- $profile := . -}}
+{{- $name := $profile.title -}}
+{{- if and $profile.is_owner $profile.name_family $profile.name_given -}}
+  {{- $name = printf "%s, %s" $profile.name_family $profile.name_given -}}
+  {{- with $profile.name_alternate -}}
+    {{- $name = printf "%s (%s)" $name . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $name -}}

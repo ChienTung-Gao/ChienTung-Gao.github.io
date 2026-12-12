@@ -1,0 +1,27 @@
+{{ $item := .item }}
+{{ $summary := partial "functions/get_summary" $item }}
+{{ $year := $item.Date.Format "2006" }}
+{{ $pub := partial "functions/resolve_publication.html" $item }}
+
+<article class="featured-paper">
+  <p class="featured-paper__year">{{ $year }}</p>
+  <h3 class="featured-paper__title">
+    <a href="{{ $item.RelPermalink }}">{{ $item.Title }}</a>
+  </h3>
+  {{ with $item.Params.authors }}
+    <p class="featured-paper__authors">{{ partial "page_metadata_authors" $item }}</p>
+  {{ end }}
+  {{ with $pub.display }}
+    <p class="featured-paper__venue">{{ . | markdownify }}</p>
+  {{ end }}
+  {{ with $item.Params.marks }}
+    <ul class="featured-paper__marks">
+      {{ range . }}
+        <li>{{ . }}</li>
+      {{ end }}
+    </ul>
+  {{ end }}
+  {{ with $summary }}
+    <p class="featured-paper__summary">{{ . | plainify }}</p>
+  {{ end }}
+</article>

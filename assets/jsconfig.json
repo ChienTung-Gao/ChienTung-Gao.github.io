@@ -1,0 +1,9 @@
+{
+ "compilerOptions": {
+  "paths": {
+   "*": [
+    "../../../../../var/folders/s3/4rjbnb416jlc83vfqtmx84800000gn/T/cursor-sandbox-cache/f2daa2899d4ced5ad5e1693034d83495/go-mod/github.com/!hugo!blox/kit/modules/blox@v0.0.0-20260527025321-61f41d3667f1/assets/*"
+   ]
+  }
+ }
+}
