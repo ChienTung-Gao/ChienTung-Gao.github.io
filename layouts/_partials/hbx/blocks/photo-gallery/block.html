@@ -1,0 +1,87 @@
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+{{ $content := $block.content }}
+{{ if not (reflect.IsMap $content) }}{{ $content = dict }}{{ end }}
+
+{{ $title := "Gallery" }}
+{{ with index $content "title" }}{{ $title = printf "%v" . }}{{ end }}
+{{ $text := "" }}
+{{ with index $content "text" }}{{ $text = printf "%v" . }}{{ end }}
+
+{{/* Filenames: 地点-地点-描述-年份.jpg */}}
+{{ $items := slice }}
+{{ range resources.Match "media/gallery/*" }}
+  {{ if eq .MediaType.MainType "image" }}
+    {{ $name := .Name | path.Base | replaceRE `\.[^.]+$` "" }}
+    {{ $parts := split $name "-" }}
+    {{ $n := len $parts }}
+    {{ $year := "" }}
+    {{ $desc := $name }}
+    {{ $place := "" }}
+    {{ if gt $n 0 }}
+      {{ $last := index $parts (sub $n 1) }}
+      {{ if findRE "^[0-9]{4}$" $last }}
+        {{ $year = $last }}
+        {{ if gt $n 1 }}
+          {{ $desc = index $parts (sub $n 2) }}
+        {{ else }}
+          {{ $desc = "" }}
+        {{ end }}
+        {{ if gt $n 2 }}
+          {{ $place = delimit (first (sub $n 2) $parts) " · " }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+    {{ $yearNum := 0 }}
+    {{ with $year }}{{ $yearNum = int . }}{{ end }}
+    {{ $key := printf "%04d-%s" (sub 9999 $yearNum) $name }}
+    {{ $items = $items | append (dict "res" . "year" $year "place" $place "desc" $desc "key" $key) }}
+  {{ end }}
+{{ end }}
+{{ $items = sort $items "key" "asc" }}
+
+<div class="photo-gallery max-w-6xl mx-auto px-6 py-16">
+  <h1 class="text-4xl font-bold text-gray-900 dark:text-white">{{ $title }}</h1>
+  {{ with $text }}
+    <p class="mt-3 text-lg text-gray-600 dark:text-gray-300">{{ . }}</p>
+  {{ end }}
+
+  {{ if gt (len $items) 0 }}
+    {{ $scratch := newScratch }}
+    {{ $scratch.Set "open" false }}
+    {{ $scratch.Set "year" "" }}
+    {{ range $items }}
+      {{ if ne .year ($scratch.Get "year") }}
+        {{ if $scratch.Get "open" }}</div>{{ end }}
+        {{ with .year }}
+          <h2 class="photo-gallery__year">{{ . }}</h2>
+        {{ end }}
+        <div class="photo-gallery__grid">
+        {{ $scratch.Set "open" true }}
+        {{ $scratch.Set "year" .year }}
+      {{ end }}
+      {{ $res := .res }}
+      {{ $full := $res.RelPermalink }}
+      {{ $src := $full }}
+      {{ $canProcess := and (ne $res.MediaType.SubType "gif") (ne $res.MediaType.SubType "svg") }}
+      {{ if $canProcess }}
+        {{ $thumb := $res.Fill "1200x1200 Center" }}
+        {{ $src = $thumb.RelPermalink }}
+      {{ end }}
+      {{ $alt := .desc }}
+      {{ with .place }}{{ $alt = printf "%s, %s" . $alt }}{{ end }}
+      <figure class="photo-gallery__item">
+        <a class="photo-gallery__frame" href="{{ $full }}">
+          <img src="{{ $src }}" alt="{{ $alt }}" width="1200" height="1200" loading="lazy">
+        </a>
+        <figcaption class="photo-gallery__caption">
+          {{ with .place }}<p class="photo-gallery__place">{{ . }}</p>{{ end }}
+          {{ with .desc }}<p class="photo-gallery__desc">{{ . }}</p>{{ end }}
+        </figcaption>
+      </figure>
+    {{ end }}
+    {{ if $scratch.Get "open" }}</div>{{ end }}
+  {{ else }}
+    <p class="mt-8 text-gray-500 dark:text-gray-400">Photographs will appear here.</p>
+  {{ end }}
+</div>

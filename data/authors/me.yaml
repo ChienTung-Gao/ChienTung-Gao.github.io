@@ -1,0 +1,36 @@
+schema: hugoblox/author/v1
+slug: me
+is_owner: true
+name:
+  display: Jiandong Gao (高键东)
+  given: Jiandong
+  family: Gao
+  alternate: 高键东
+role: Department of Electronic Engineering, Tsinghua University
+bio: |
+  I am based at the MSIIP Lab, Department of Electronic Engineering, Tsinghua University (Director: Prof. Ji Wu), where I lead a team of exceptionally talented graduate students working on applied research in clinical AI.
+
+affiliations:
+  - name: Tsinghua University
+    url: https://www.tsinghua.edu.cn/
+
+links:
+  - icon: at-symbol
+    url: mailto:jdgao@tsinghua.edu.cn
+    label: Email
+
+interests:
+  - Clinical AI
+  - Human Factors Engineering (Physician-AI Collaboration)
+
+education:
+  - degree: Doctor of Engineering (Innovation Leadership Engineering)
+    institution: Tsinghua University
+  - degree: Master of Science
+    institution: Peking University
+
+experience:
+  - role: Applied research in clinical AI
+    org: MSIIP Lab, Department of Electronic Engineering, Tsinghua University
+    summary: |
+      Director: Prof. Ji Wu. I lead a team of graduate students working on applied research in clinical AI.

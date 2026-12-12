@@ -1,0 +1,33 @@
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+{{ $content := $block.content }}
+{{ if not (reflect.IsMap $content) }}{{ $content = dict }}{{ end }}
+
+{{ $author := "me" }}
+{{ with index $content "username" }}{{ $author = . }}{{ end }}
+{{ $profile := partial "functions/get_author_profile" $author }}
+
+{{ $title := "Education" }}
+{{ with index $content "title" }}{{ $title = . }}{{ end }}
+
+<div class="education-page max-w-5xl mx-auto px-6 py-16">
+  <h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-10">{{ $title }}</h1>
+  <div class="flex flex-col gap-6">
+    {{ range $profile.education }}
+      {{ if reflect.IsMap . }}
+        {{ $degree := "" }}
+        {{ with index . "degree" }}{{ $degree = printf "%v" . }}{{ end }}
+        {{ $institution := "" }}
+        {{ with index . "institution" }}{{ $institution = printf "%v" . }}{{ end }}
+        <div class="bg-gradient-to-br from-white/90 to-primary-50/30 dark:from-gray-800/90 dark:to-primary-900/20 rounded-xl p-8 shadow-md border border-transparent">
+          {{ if $degree }}
+            <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ $degree }}</p>
+          {{ end }}
+          {{ if $institution }}
+            <p class="mt-2 text-lg text-gray-700 dark:text-gray-300">{{ $institution }}</p>
+          {{ end }}
+        </div>
+      {{ end }}
+    {{ end }}
+  </div>
+</div>
