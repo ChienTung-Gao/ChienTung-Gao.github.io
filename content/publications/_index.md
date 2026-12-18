@@ -5,18 +5,6 @@ type: landing
 
 sections:
   - block: collection
-    id: featured
-    content:
-      title: Featured Publications
-      count: 0
-      order: desc
-      filters:
-        folders:
-          - publications
-        featured_only: true
-    design:
-      view: featured-paper
-  - block: collection
     id: papers
     content:
       title: All Publications
@@ -26,5 +14,5 @@ sections:
         folders:
           - publications
     design:
-      view: citation
+      view: citation-grouped
 ---

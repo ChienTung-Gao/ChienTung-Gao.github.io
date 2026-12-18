@@ -11,7 +11,8 @@ authors:
   - "Liu, Jingyuan"
   - "Li, Ang"
   - "Xu, Yuan"
-date: "2020-01-01T00:00:00Z"
+date: "2020-08-21T00:00:00Z"
+date_precision: month
 publishDate: "2026-12-12T00:00:00Z"
 publication_types: ["article-journal"]
 publication:

@@ -7,7 +7,8 @@ authors:
   - me
   - "Wu, Ji"
   - "Ye, Jingying"
-date: "2024-01-01T00:00:00Z"
+date: "2024-07-15T00:00:00Z"
+date_precision: month
 publishDate: "2026-12-12T00:00:00Z"
 publication_types: ["paper-conference"]
 publication:

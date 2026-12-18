@@ -6,7 +6,8 @@ authors:
   - "He, Mu"
   - "Wu, Ji"
   - "Ye, Jingying"
-date: "2023-01-01T00:00:00Z"
+date: "2023-03-01T00:00:00Z"
+date_precision: month
 publishDate: "2026-12-12T00:00:00Z"
 publication_types: ["article-journal"]
 publication:

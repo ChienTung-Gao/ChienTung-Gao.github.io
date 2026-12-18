@@ -19,13 +19,23 @@
         {{ with index . "degree" }}{{ $degree = printf "%v" . }}{{ end }}
         {{ $institution := "" }}
         {{ with index . "institution" }}{{ $institution = printf "%v" . }}{{ end }}
+        {{ $logo := "" }}
+        {{ if in $institution "Tsinghua" }}{{ $logo = "/media/logos/tsinghua.png" }}{{ end }}
+        {{ if in $institution "Peking" }}{{ $logo = "/media/logos/peking.png" }}{{ end }}
         <div class="bg-gradient-to-br from-white/90 to-primary-50/30 dark:from-gray-800/90 dark:to-primary-900/20 rounded-xl p-8 shadow-md border border-transparent">
-          {{ if $degree }}
-            <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ $degree }}</p>
-          {{ end }}
-          {{ if $institution }}
-            <p class="mt-2 text-lg text-gray-700 dark:text-gray-300">{{ $institution }}</p>
-          {{ end }}
+          <div class="flex items-center gap-6">
+            {{ if $logo }}
+              <img class="education-logo" src="{{ $logo }}" alt="{{ $institution }}" width="76" height="76">
+            {{ end }}
+            <div>
+              {{ if $degree }}
+                <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ $degree }}</p>
+              {{ end }}
+              {{ if $institution }}
+                <p class="mt-2 text-lg text-gray-700 dark:text-gray-300">{{ $institution }}</p>
+              {{ end }}
+            </div>
+          </div>
         </div>
       {{ end }}
     {{ end }}

@@ -8,7 +8,8 @@ authors:
   - "Xu, Wen"
   - "Wu, Ji"
   - "Han, Demin"
-date: "2021-01-01T00:00:00Z"
+date: "2021-09-01T00:00:00Z"
+date_precision: month
 publishDate: "2026-12-12T00:00:00Z"
 publication_types: ["article-journal"]
 publication:
