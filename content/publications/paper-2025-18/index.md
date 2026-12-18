@@ -10,7 +10,8 @@ authors:
 corresponding:
   - "吴及"
   - "朱华栋"
-date: "2025-01-01T00:00:00Z"
+date: "2025-05-01T00:00:00Z"
+date_precision: month
 publishDate: "2026-12-12T00:00:00Z"
 publication_types: ["article-journal"]
 publication:

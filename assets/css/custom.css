@@ -1,7 +1,34 @@
+/* Keep each line of the appointment on one line, sized to the column. */
+.resume-biography .md\:col-span-4 {
+  container-type: inline-size;
+}
+
+.resume-biography .space-y-3 > p.text-2xl {
+  white-space: nowrap;
+  line-height: 1.35;
+  font-size: min(1.5rem, 3.9cqi);
+}
+
 /* Stack each degree on its own card across the biography column,
    instead of squeezing two narrow cards side by side. */
 .resume-biography .grid.md\:grid-cols-2.xl\:grid-cols-3 {
   grid-template-columns: minmax(0, 1fr);
+}
+
+/* School seals replace the generic graduation-cap on each degree. */
+.resume-biography .mb-16 > .flex.items-center > .rounded-full {
+  display: none;
+}
+
+.resume-biography .grid.md\:grid-cols-2.xl\:grid-cols-3 > .group .rounded-full {
+  width: 4.75rem;
+  height: 4.75rem;
+  background: #fff;
+}
+
+.resume-biography .grid.md\:grid-cols-2.xl\:grid-cols-3 > .group .rounded-full svg {
+  width: 4.25rem !important;
+  height: 4.25rem !important;
 }
 
 .featured-papers {
@@ -217,4 +244,129 @@
 
 .dark .photo-gallery__desc {
   color: rgb(244 244 245);
+}
+
+.education-logo {
+  width: 4.75rem;
+  height: 4.75rem;
+  object-fit: contain;
+  flex-shrink: 0;
+  background: #fff;
+  border-radius: 999px;
+  padding: 0.2rem;
+}
+
+#galaxy-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#galaxy-bg canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.visit-count {
+  order: 10;
+  margin: 0.35rem 0 0;
+  text-align: center;
+  font-size: 0.8rem;
+  letter-spacing: 0.01em;
+  opacity: 0.8;
+}
+
+#busuanzi_container_site_pv,
+#busuanzi_container_site_uv {
+  display: none;
+}
+
+.pub-timeline {
+  width: min(100%, 72rem);
+  padding: 0.25rem 1.25rem 0.5rem;
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 92%);
+}
+
+.dark .pub-timeline {
+  background: rgb(9 9 11 / 88%);
+}
+
+.pub-year {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  column-gap: 1.5rem;
+  align-items: start;
+}
+
+.pub-year + .pub-year {
+  margin-top: 2.75rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgb(0 0 0 / 10%);
+}
+
+.dark .pub-year + .pub-year {
+  border-top-color: rgb(255 255 255 / 16%);
+}
+
+.pub-year__label {
+  position: sticky;
+  top: 5.5rem;
+  font-size: 2.35rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: rgb(24 24 27);
+}
+
+.dark .pub-year__label {
+  color: rgb(255 255 255);
+}
+
+.pub-month + .pub-month {
+  margin-top: 1.65rem;
+}
+
+.pub-month__label {
+  margin: 0 0 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(29 78 216);
+}
+
+.dark .pub-month__label {
+  color: rgb(147 197 253);
+}
+
+.pub-item {
+  padding: 0.85rem 0;
+  border-top: 1px solid rgb(0 0 0 / 8%);
+  line-height: 1.55;
+}
+
+.dark .pub-item {
+  border-top-color: rgb(255 255 255 / 12%);
+}
+
+.pub-month__label + .pub-item {
+  border-top: 0;
+  padding-top: 0.2rem;
+}
+
+@media (max-width: 700px) {
+  .pub-year {
+    grid-template-columns: 1fr;
+    row-gap: 0.65rem;
+  }
+
+  .pub-year__label {
+    position: static;
+    font-size: 1.85rem;
+  }
 }

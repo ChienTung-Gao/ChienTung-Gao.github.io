@@ -11,14 +11,15 @@ authors:
   - "Mei, Qimin"
   - "Li, Zhimao"
   - "Zhu, Huadong"
-date: "2024-01-01T00:00:00Z"
+date: "2024-09-01T00:00:00Z"
+date_precision: month
 publishDate: "2026-12-12T00:00:00Z"
 publication_types: ["article-journal"]
 publication:
   name: "World Journal of Emergency Medicine"
   volume: "15"
   issue: "5"
-  pages: "379"
+  pages: "379-385"
 featured: false
 projects: []
 ---

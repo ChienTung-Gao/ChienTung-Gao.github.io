@@ -10,7 +10,8 @@ authors:
   - "Wu, Ji"
   - me
   - "Han, Demin"
-date: "2022-01-01T00:00:00Z"
+date: "2022-11-01T00:00:00Z"
+date_precision: month
 publishDate: "2026-12-12T00:00:00Z"
 publication_types: ["article-journal"]
 publication:

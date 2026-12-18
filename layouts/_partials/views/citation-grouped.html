@@ -1,0 +1,52 @@
+{{ $item := .item }}
+{{ $when := $item.Params.event_start | default $item.Date }}
+{{ $precision := $item.Params.date_precision | default "year" }}
+{{ $year := (time $when).Format "2006" }}
+{{ $month := "" }}
+{{ if eq $precision "month" }}
+  {{ $month = (time $when).Format "January" }}
+{{ end }}
+{{ $prevYear := site.Store.Get "pubGroupYear" | default "" }}
+{{ if ne $prevYear $year }}
+  {{ if $prevYear }}
+    </div></div></section>
+  {{ end }}
+  <section class="pub-year">
+    <div class="pub-year__label">{{ $year }}</div>
+    <div class="pub-year__body">
+  {{ site.Store.Set "pubGroupYear" $year }}
+  {{ site.Store.Set "pubGroupMonth" "" }}
+{{ end }}
+{{ $prevMonth := site.Store.Get "pubGroupMonth" | default "" }}
+{{ if ne $prevMonth $month }}
+  {{ if $prevMonth }}
+    </div>
+  {{ end }}
+  <div class="pub-month">
+    {{ if $month }}
+      <h3 class="pub-month__label">{{ $month }}</h3>
+    {{ else }}
+      <h3 class="pub-month__label">Month unknown</h3>
+    {{ end }}
+  {{ site.Store.Set "pubGroupMonth" $month }}
+{{ end }}
+{{ $has_attachments := partial "functions/has_attachments" $item }}
+{{ $pub := partial "functions/resolve_publication.html" $item }}
+{{ $top_award := "" }}
+{{ with $item.Params.awards }}{{ $top_award = index . 0 }}{{ end }}
+
+<div class="pub-item">
+  <span class="article-metadata li-cite-author">
+    {{ partial "page_metadata_authors" $item }}
+  </span>
+  <a href="{{ $item.RelPermalink }}" class="underline">{{ $item.Title }}</a>.
+  {{ with $pub.display_short }}{{- . | markdownify -}}.{{ end }}
+  {{ with $top_award }}
+    <span class="ml-1">{{ partial "components/award_badge.html" (dict "award" . "page" $item "variant" "inline") }}</span>
+  {{ end }}
+  {{ if $has_attachments }}
+  <div class="flex flex-wrap space-x-3">
+    {{ partial "page_links" (dict "page" $item "is_list" 1) }}
+  </div>
+  {{ end }}
+</div>

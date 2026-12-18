@@ -5,7 +5,8 @@ authors:
   - "Wang, Wenjie"
   - "Wu, Ji"
   - me
-date: "2026-01-01T00:00:00Z"
+date: "2026-02-28T00:00:00Z"
+date_precision: month
 publishDate: "2026-12-12T00:00:00Z"
 publication_types: ["manuscript"]
 publication:

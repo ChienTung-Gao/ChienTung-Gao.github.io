@@ -6,16 +6,12 @@ name:
   given: Jiandong
   family: Gao
   alternate: 高键东
-role: Department of Electronic Engineering, Tsinghua University
+role: "Department of Electronic Engineering  \nTsinghua University"
 bio: |
   I am based at the MSIIP Lab, Department of Electronic Engineering, Tsinghua University (Director: Prof. Ji Wu), where I lead a team of exceptionally talented graduate students working on applied research in clinical AI.
 
-affiliations:
-  - name: Tsinghua University
-    url: https://www.tsinghua.edu.cn/
-
 links:
-  - icon: at-symbol
+  - icon: envelope
     url: mailto:jdgao@tsinghua.edu.cn
     label: Email
 
@@ -26,8 +22,10 @@ interests:
 education:
   - degree: Doctor of Engineering (Innovation Leadership Engineering)
     institution: Tsinghua University
+    icon: custom/tsinghua
   - degree: Master of Science
     institution: Peking University
+    icon: custom/peking
 
 experience:
   - role: Applied research in clinical AI
